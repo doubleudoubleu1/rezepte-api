@@ -12,5 +12,20 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql   # Daten überleben down/up
 
+  api:
+    container_name: rezepte-api
+    build: .                 # Image aus der Dockerfile bauen
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db                   # api startet erst, wenn der db-Container da ist
+    env_file:
+      - .env                 # DB_USER / DB_PASSWORD / DB_NAME / DB_PORT laden
+    environment:
+      # Im Compose-Netz wird die DB über den Service-NAMEN "db" erreicht,
+      # nicht über localhost. Überschreibt DB_HOST aus der .env.
+      DB_HOST: db
+
 volumes:
   pgdata:
