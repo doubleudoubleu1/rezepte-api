@@ -11,6 +11,7 @@ services:
       - "5432:5432"            # localhost:5432 -> Postgres im Container
     volumes:
       - pgdata:/var/lib/postgresql   # Daten überleben down/up
+      - ./db-init:/docker-entrypoint-initdb.d   # Schema + Seed beim ersten Start
 
   api:
     container_name: rezepte-api
