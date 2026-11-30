@@ -12,6 +12,13 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql   # Daten überleben down/up
       - ./db-init:/docker-entrypoint-initdb.d   # Schema + Seed beim ersten Start
+    healthcheck:
+      # pg_isready ist im Postgres-Image dabei: "ready", sobald die DB
+      # Verbindungen annimmt. Der api-Service wartet auf diesen Zustand.
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   api:
     container_name: rezepte-api
@@ -20,7 +27,10 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - db                   # api startet erst, wenn der db-Container da ist
+      db:
+        # api startet erst, wenn der Healthcheck der DB "healthy" meldet —
+        # nicht nur, wenn der db-Container einfach existiert.
+        condition: service_healthy
     env_file:
       - .env                 # DB_USER / DB_PASSWORD / DB_NAME / DB_PORT laden
     environment:
