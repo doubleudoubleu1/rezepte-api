@@ -38,5 +38,13 @@ services:
       # nicht über localhost. Überschreibt DB_HOST aus der .env.
       DB_HOST: db
 
+  frontend:
+    build: ./frontend       # Image aus frontend/Dockerfile bauen
+    container_name: rezepte-frontend
+    ports:
+      - "5173:5173"         # Vite-Dev-Server im Browser erreichbar
+    depends_on:
+      - api                 # Reihenfolge: api vorher starten (≠ "api ist fertig")
+
 volumes:
   pgdata:
