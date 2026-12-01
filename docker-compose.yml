@@ -22,7 +22,7 @@ services:
 
   api:
     container_name: rezepte-api
-    build: .                 # Image aus der Dockerfile bauen
+    build: ./backend         # Monorepo: Image aus der Dockerfile im backend/-Ordner bauen
     restart: always
     ports:
       - "3000:3000"
