@@ -1,5 +1,5 @@
 .app {
-  max-width: 40rem;
+  max-width: 44rem;
   margin: 0 auto;
   padding: 2rem 1rem;
   font-family: system-ui, sans-serif;
@@ -15,7 +15,52 @@
   color: #b00020;
 }
 
-.rezeptliste {
+.meta {
+  color: var(--text, #6b6375);
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.zurueck {
+  padding: 0.4rem 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 8px;
+  background: var(--bg, #fff);
+  cursor: pointer;
+}
+
+.karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.karte {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 10px;
+  background: var(--bg, #fff);
+  cursor: pointer;
+}
+
+.karte:hover {
+  border-color: var(--accent, #aa3bff);
+}
+
+.karte h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.karte p {
+  color: var(--text, #6b6375);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.zutaten {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -24,6 +69,16 @@
   gap: 0.4rem;
 }
 
-.rezeptliste li {
-  padding: 0.4rem 0;
+.zutaten li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 8px;
+  background: var(--bg, #fff);
+}
+
+.zutaten .menge {
+  color: var(--text, #6b6375);
 }
